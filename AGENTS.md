@@ -1,19 +1,30 @@
-## Project: Volum
+## Project: Volum Splash
 
-Static website. Astro + Tailwind CSS v4 + Lenis. Language: English only.
+One-screen splash site. Static website. Astro + Tailwind CSS v4 + Lenis.
+Language: English only.
 Built on the same engine/stack as `plusthreeeightzero`, but with its own
 design, design system, information structure and block count.
+
+> **Repo/folder naming:** this project lives in `F:\Work\Dev\volum.splash`
+> (GitHub: `vadimcoolin/volum.splash`). The sibling folder `F:\Work\Dev\volum`
+> + repo `vadimcoolin/volum` are reserved for the FUTURE full website —
+> do not put splash code there.
 
 ## Design System
 
 ### Colors
 
+Palette is EXACTLY 3 colors — no pure `#FFFFFF`.
+
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--color-bg` | `#F92524` | Page background (red) |
+| `--color-bg` | `#0F0F0E` | Page background — **black = default scheme** |
 | `--color-fg` | `#E1E1D5` | ALL objects & text (light) |
-| `--color-black` | `#0F0F0E` | Black (primary button) |
-| white | `#FFFFFF` | Secondary button border, footer line |
+| `--color-black` | `#F92524` | Primary button (red accent) |
+| `--color-white` | `#E1E1D5` | Secondary button border, footer line (= our light) |
+
+Theme switcher (asterisk in header) cycles: **black (default) → red → white → black**,
+persisted in `localStorage` key `volum-theme`.
 
 ### Font
 
@@ -47,15 +58,20 @@ Footer:    white line (content width, NOT full-bleed)
 
 ## URLs
 
-- Site is served from `/volum/` subpath — `base: '/volum/'` in astro.config.mjs
+- Site is served from `/volum.splash/` subpath — `base: '/volum.splash/'` in astro.config.mjs
+  (live: https://coolin.cc/volum.splash/)
 - GitHub Pages deploy: `.github/workflows/deploy.yml` (auto-deploy on push to main)
-- Repo: `volum` on GitHub (will be handed over to the client later)
+- Repo: `vadimcoolin/volum.splash` (will be handed over to the client later)
 - Mirror for the custom domain: `volumpartners/volumpartners.github.io`
   (serves https://volumpartners.com/, DNS pending). Same code — `base` and
   `site` come from Actions variables `SITE_BASE` / `SITE_URL` (passed to the
   build step in deploy.yml): set to `/` and `https://volumpartners.com/` in
-  that repo's Settings → Actions → Variables; in vadimcoolin/volum the
-  variables are unset, so astro.config defaults (`/volum/`, coolin.cc) apply.
+  that repo's Settings → Actions → Variables; in vadimcoolin/volum.splash the
+  variables are unset, so astro.config defaults (`/volum.splash/`, coolin.cc) apply.
+  The mirror belongs to the GitHub **Organization** `volumpartners`
+  (not your personal account) — that's why it's absent from your projects list:
+  open https://github.com/volumpartners or go directly to
+  https://github.com/volumpartners/volumpartners.github.io
   To sync: push the same commits to both remotes (the mirror needs
   `git push --force` only if its history diverges — currently identical).
 - Contact email: irina@volumpartners.com (mailto in footer + copy-to-clipboard button)
@@ -81,7 +97,7 @@ Output goes to `dist/` (this folder is gitignored and never edited manually).
 ## File Structure
 
 ```
-volum/
+volum.splash/
 ├── .github/workflows/deploy.yml   ← GitHub Actions (auto-deploy on push to main)
 ├── public/
 │   ├── favicon.svg                 ← sign on red bg (static, no theme switch)
@@ -109,7 +125,8 @@ volum/
 - Styles use Tailwind v4 utility classes — no SCSS
 - All pages must wrap content in `BaseLayout.astro`
 - Design tokens live in `src/styles/global.css` (`@theme`) — update them there
-- Background `#F92524`, all objects/text `#E1E1D5`, black `#0F0F0E`
+- 3 palette colors only: red `#F92524`, black `#0F0F0E`, light `#E1E1D5` (never pure white)
+- Default theme = black bg; switcher order black → red → white
 - Font: Pliant (Google Fonts) — do not add other fonts without asking
 - CTA links: WhatsApp `https://wa.me/48537188239`, Telegram `https://t.me/+380674132020`
 - Graphic element slot is planned between hero buttons and footer — pending asset

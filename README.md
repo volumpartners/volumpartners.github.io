@@ -1,8 +1,8 @@
-# Volum
+# Volum Splash
 
-Static website built with **Astro + Tailwind CSS v4 + Lenis**, based on the
-same engine as the `plusthreeeightzero` project. Design, design system and
-content structure will be completely new.
+One-screen splash site built with **Astro + Tailwind CSS v4 + Lenis**, based on the
+same engine as the `plusthreeeightzero` project. The `volum` repo/folder is
+reserved for the future full website.
 
 ## Commands
 
@@ -18,7 +18,7 @@ Dev server in background: `astro dev --background` (manage with
 
 ## Notes
 
-- Served from the `/volum/` subpath (`base` in `astro.config.mjs`)
+- Served from the `/volum.splash/` subpath (`base` in `astro.config.mjs`) — https://coolin.cc/volum.splash/
 - English only
 - Auto-deploy to GitHub Pages on push to `main` (`.github/workflows/deploy.yml`)
 - See `AGENTS.md` for full development rules

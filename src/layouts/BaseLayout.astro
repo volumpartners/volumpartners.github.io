@@ -13,7 +13,7 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://coolin.cc/');
 const base = import.meta.env.BASE_URL;
-// Absolute OG image URL — follows base (/volum/ or /) and site (coolin.cc / volumpartners.com)
+// Absolute OG image URL — follows base (/volum.splash/ or /) and site (coolin.cc / volumpartners.com)
 const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? 'https://coolin.cc/');
 ---
 
